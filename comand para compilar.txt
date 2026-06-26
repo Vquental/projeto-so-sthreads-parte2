@@ -1,0 +1,47 @@
+cd /mnt/c/Users/papap/Downloads/so_parte2/snfs+sthreads/snfs+sthreads/snfs_server
+make clean && make
+
+kill $(pgrep server) 2>/dev/null
+sleep 1
+./server 0 &
+sleep 1
+
+cd ../snfs_lib
+./test_client
+
+-------------------------------------------------------------------------
+
+# 1. Entrar na pasta do servidor
+cd "/mnt/c/Users/SIMAO PEDRO/Desktop/snfs+sthreads/snfs+sthreads/snfs_server"
+
+# 2. Limpar socket antigo
+rm -f /tmp/server.socket
+
+# 3. Arrancar o servidor em background (o & é essencial)
+./server 0 &
+
+# 4. Esperar 1 segundo para o servidor inicializar
+sleep 1
+
+# 5. Ir para a pasta do cliente e correr o teste
+cd "/mnt/c/Users/SIMAO PEDRO/Desktop/snfs+sthreads/snfs+sthreads/snfs_lib"
+./test_client
+
+-------------------------------------------------------------------
+cd /mnt/c/Users/papap/Downloads/snfs+sthreads/snfs+sthreads/snfs_server
+make clean && make
+
+cd snfs_lib
+
+gcc -I. -I../include -g -O0 -Wall -m32 -std=c99 \
+    -o test_client test_client.c libsnfs.a
+
+# Terminal 1: arrancar servidor
+cd ../snfs_server
+rm -f /tmp/server.socket
+./server &
+sleep 1
+
+# Terminal 2: correr cliente
+cd ../snfs_lib
+./test_client
